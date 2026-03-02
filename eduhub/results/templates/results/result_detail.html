@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUHUB SSLC MODEL EXAMINATION RESULT 2025-26</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 2px;
+            border: 1px solid #ced4da;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #c8d3dd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .header-row {
+            background-color: #3b607e;
+            color: white;
+            font-weight: normal;
+        }
+        .data-row {
+            background-color: #f0f4f8;
+        }
+        .subject-row td:first-child {
+            width: 60%;
+        }
+        .subject-row td:last-child {
+            text-align: center;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        .result-footer {
+            background-color: #3b607e;
+            color: white;
+            font-weight: bold;
+        }
+        .result-footer .status {
+            color: #d7ff00; /* Yellowish color for status */
+            text-align: center;
+        }
+        .print-btn, .logout-btn {
+            display: inline-block;
+            margin: 20px 5px 0;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+        .print-btn {
+            background-color: #28a745;
+        }
+        .logout-btn {
+            background-color: #3b607e;
+        }
+        .print-btn:hover, .logout-btn:hover {
+            opacity: 0.9;
+        }
+        @media print {
+            body {
+                background-color: white;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                border: none;
+                box-shadow: none;
+            }
+            .logout-btn, .print-btn {
+                display: none !important;
+            }
+            .header-row {
+                background-color: #eee !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .result-footer {
+                background-color: #eee !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .result-footer .status {
+                color: black !important;
+            }
+            .data-row {
+                background-color: #f9f9f9 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            th, td {
+                border: 1px solid #333 !important;
+            }
+        }
+        
+        /* Celebration Popup Styling */
+        #celebrationPopup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            z-index: 1000;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 90%;
+            max-width: 400px;
+        }
+        #celebrationPopup.show {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+        }
+        #celebrationPopup h2 {
+            color: #1a202c;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        #celebrationPopup p {
+            font-size: 1rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        #celebrationPopup .tagline {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+        #celebrationPopup .close-popup {
+            background-color: #3b607e;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        #celebrationPopup .close-popup:hover {
+            background-color: #2c4a63;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                margin: 10px;
+            }
+            .container {
+                width: 100%;
+                border: none;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 6px 8px;
+            }
+            .container h2 {
+                font-size: 1.2rem !important;
+                padding: 0 10px;
+            }
+            #celebrationPopup {
+                width: 85%;
+                padding: 20px;
+            }
+            #celebrationPopup h2 {
+                font-size: 1.8rem;
+            }
+            #celebrationPopup p {
+                font-size: 1rem;
+            }
+            .logout-btn, .print-btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    <div id="celebrationPopup">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path fill="#28a745" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+        </div>
+        <h2>Congratulations!</h2>
+        <p>You have successfully completed the examination.</p>
+        <p class="tagline">Correct. Prepare. Conquer. With EduHub!</p>
+        <button class="close-popup" onclick="closePopup()">Close</button>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; color: #3b607e; margin-bottom: 20px;">EDUHUB SSLC MODEL EXAMINATION RESULT 2025-26</h2>
+        <table>
+            <tr class="header-row">
+                <td>Register number</td>
+                <td>{{ student.register_number }}</td>
+            </tr>
+            <tr>
+                <td>Name of Candidate</td>
+                <td>{{ student.name }}</td>
+            </tr>
+            <tr class="data-row">
+                <td>Guardian Name</td>
+                <td>{{ student.guardian_name }}</td>
+            </tr>
+            <tr>
+                <td>Date of Birth</td>
+                <td>{{ student.dob|date:"d-m-Y" }}</td>
+            </tr>
+            <tr class="data-row">
+                <td>Medium</td>
+                <td>{{ student.get_medium_display }}</td>
+            </tr>
+            <tr>
+                <td>Centre</td>
+                <td>{{ student.get_centre_of_examination_display }}</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr class="header-row">
+                <th style="text-align: center;">Subjects</th>
+                <th style="text-align: center;">Grade</th>
+            </tr>
+            <tr class="subject-row">
+                <td>First Language Paper I</td>
+                <td class="bold">{{ result.first_language_paper_1_grade }}</td>
+            </tr>
+            <tr class="subject-row data-row">
+                <td>First Language Paper II</td>
+                <td class="bold">{{ result.first_language_paper_2_grade }}</td>
+            </tr>
+            <tr class="subject-row">
+                <td>English</td>
+                <td class="bold">{{ result.english_grade }}</td>
+            </tr>
+            <tr class="subject-row data-row">
+                <td>Hindi/General Knowledge</td>
+                <td class="bold">{{ result.hindi_gk_grade }}</td>
+            </tr>
+            <tr class="subject-row">
+                <td>Social Science</td>
+                <td class="bold">{{ result.social_science_grade }}</td>
+            </tr>
+            <tr class="subject-row data-row">
+                <td>Physics</td>
+                <td class="bold">{{ result.physics_grade }}</td>
+            </tr>
+            <tr class="subject-row">
+                <td>Chemistry</td>
+                <td class="bold">{{ result.chemistry_grade }}</td>
+            </tr>
+            <tr class="subject-row data-row">
+                <td>Biology</td>
+                <td class="bold">{{ result.biology_grade }}</td>
+            </tr>
+            <tr class="subject-row">
+                <td>Mathematics</td>
+                <td class="bold">{{ result.mathematics_grade }}</td>
+            </tr>
+            <tr class="subject-row data-row">
+                <td>Information Technology</td>
+                <td class="bold">{{ result.information_technology_grade }}</td>
+            </tr>
+            <tr class="result-footer">
+                <td>Result</td>
+                <td class="status">{{ result.overall_result|default:"-" }}</td>
+            </tr>
+        </table>
+    </div>
+    <div style="text-align: center;" class="no-print">
+        <a href="{% url 'results:logout' %}" class="logout-btn">Check Another Result</a>
+        <button onclick="window.print()" class="print-btn">Print Result</button>
+    </div>
+    <script>
+        function closePopup() {
+            document.getElementById('celebrationPopup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultStatus = "{{ result.overall_result }}";
+            
+            if (resultStatus === "EHS") {
+                // Show Popup
+                setTimeout(() => {
+                    document.getElementById('celebrationPopup').classList.add('show');
+                    document.getElementById('overlay').classList.add('show');
+                    triggerFireworks();
+                }, 500);
+            }
+        });
+
+        function triggerFireworks() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1001 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+              const timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              const particleCount = 50 * (timeLeft / duration);
+              // since particles fall down, start a bit higher than random
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:app_list' app_label='results' %}">Results</a>
+&rsaquo; <a href="..">Students</a>
+&rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <p>Upload an Excel file to import data.</p>
+            <input type="file" name="excel_file" required>
+            <div class="submit-row">
+                <input type="submit" value="{% trans 'Upload' %}" class="default">
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

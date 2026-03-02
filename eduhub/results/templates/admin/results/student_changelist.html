@@ -1,0 +1,16 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls %}
+
+{% block object-tools-items %}
+    <li>
+        <a href="import-students/" class="addlink">
+            {% trans "Import Students" %}
+        </a>
+    </li>
+    <li>
+        <a href="import-marks/" class="addlink">
+            {% trans "Import Marks" %}
+        </a>
+    </li>
+    {{ block.super }}
+{% endblock %}
